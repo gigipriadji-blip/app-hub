@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="App Hub" />
+  <title>My App Hub</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Header & Search Bar -->
+  <header class="sticky top-0 z-30 bg-[#090d16]/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-4">
+        
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 id="headerTitle" class="text-base sm:text-xl font-bold tracking-tight text-white truncate">My App Hub</h1>
+              <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-400 truncate">Pusat Akses Web App & Desktop Tools</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Tombol Install PWA (Muncul otomatis jika browser mendukung) -->
+            <button id="installPwaBtnMobile" onclick="triggerInstallPwa()" class="hidden lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white shadow-sm transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Install
+            </button>
+
+            <button onclick="openAdminPanel()" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/40 text-xs font-semibold text-blue-300 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+              Kelola
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
+          <div class="grid grid-cols-3 sm:inline-flex rounded-lg bg-slate-900 p-1 border border-slate-800">
+            <button onclick="setTypeFilter('all')" id="type-all" class="type-btn px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md bg-slate-800 text-white transition text-center">Semua</button>
+            <button onclick="setTypeFilter('web')" id="type-web" class="type-btn px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition text-center">Web App</button>
+            <button onclick="setTypeFilter('exe')" id="type-exe" class="type-btn px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition text-center">Desktop (.exe)</button>
+          </div>
+
+          <div class="relative flex-1 sm:w-60">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Cari aplikasi... (Tekan /)" 
+              class="w-full bg-slate-900/90 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg pl-9 pr-8 py-1.5 text-sm text-slate-200 placeholder-slate-500 outline-none transition"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Tombol Install PWA Desktop -->
+          <button id="installPwaBtnDesktop" onclick="triggerInstallPwa()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Install App
+          </button>
+
+          <button onclick="openAdminPanel()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/40 text-xs font-semibold text-blue-300 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Kelola App (Admin)
+          </button>
+        </div>
+
+      </div>
+
+      <div id="groupTabs" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pt-2.5 sm:pt-4 pb-0.5 no-scrollbar"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+    <div id="appContainer" class="space-y-7 sm:space-y-10"></div>
+
+    <div id="emptyState" class="hidden text-center py-20">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-900 border border-slate-800 text-slate-500 mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold text-slate-300">Belum ada aplikasi yang tampil</h3>
+      <p class="text-sm text-slate-500 mt-1">Klik tombol "Kelola App (Admin)" untuk menambahkan aplikasi atau pastikan file apps-config.js tersedia.</p>
+      <div class="mt-4 flex justify-center gap-2">
+        <button onclick="resetAllFilters()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white rounded-lg transition">
+          Reset Filter
+        </button>
+        <button onclick="openAdminPanel()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white rounded-lg transition">
+          + Tambah Aplikasi
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800/60 py-4 sm:py-5 text-center text-xs text-slate-500">
+    <span id="footerStats">Menyiapkan portal...</span>
+  </footer>
+
+  <!-- ==================== MODAL QR CODE ==================== -->
+  <div id="scanModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeScanModal()">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-sm p-5 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 text-center" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-2 text-left">
+        <div class="min-w-0">
+          <h3 id="scanModalTitle" class="text-base font-bold text-white truncate">QR Code Aplikasi</h3>
+          <p class="text-xs text-slate-400">Scan menggunakan kamera HP untuk membuka tautan.</p>
+        </div>
+        <button onclick="closeScanModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl inline-flex items-center justify-center mx-auto shadow-inner">
+        <canvas id="scanCanvas" width="220" height="220" class="w-48 h-48 sm:w-52 sm:h-52 block"></canvas>
+      </div>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-left">
+        <p id="scanModalUrl" class="text-xs font-mono-code text-slate-300 break-all"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="scanCopyBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Copy URL
+        </button>
+        <button id="scanDownloadBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ADMIN PANEL ==================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white">Panel Admin — Kelola Aplikasi</h2>
+          <p class="text-xs text-slate-400">Edit daftar aplikasi lalu export <code class="text-blue-400">apps-config.js</code> untuk di-push ke GitHub.</p>
+        </div>
+        <button onclick="closeAdminPanel()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="px-4 sm:px-6 pt-3 border-b border-slate-800 flex gap-4 bg-slate-900/30 text-xs font-semibold overflow-x-auto no-scrollbar">
+        <button onclick="switchAdminTab('form')" id="adminTab-form" class="pb-3 border-b-2 border-blue-500 text-blue-400 whitespace-nowrap transition">+ Tambah / Edit App</button>
+        <button onclick="switchAdminTab('list')" id="adminTab-list" class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">Daftar App & Grup</button>
+        <button onclick="switchAdminTab('settings')" id="adminTab-settings" class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">Export & Reset</button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
+        
+        <form id="appForm" onsubmit="handleSaveApp(event)" class="space-y-4">
+          <input type="hidden" id="editAppId" value="" />
+          <input type="hidden" id="editOldGroup" value="" />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Nama Aplikasi *</label>
+              <input type="text" id="fTitle" required placeholder="Contoh: Sistem Stock DB" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Grup / Kategori *</label>
+              <div class="flex gap-2">
+                <input type="text" id="fGroup" list="existingGroupsList" required placeholder="Pilih atau ketik grup baru..." class="flex-1 bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+                <datalist id="existingGroupsList"></datalist>
+                <input type="color" id="fColor" value="#3b82f6" title="Warna tema grup" class="w-10 h-9 p-1 bg-slate-950 border border-slate-800 rounded-lg cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Deskripsi Singkat</label>
+            <input type="text" id="fDesc" placeholder="Penjelasan singkat fungsi aplikasi..." class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Tipe Aplikasi *</label>
+              <select id="fType" onchange="updateUrlPlaceholder()" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-3 py-2 text-sm text-white outline-none">
+                <option value="web">Web App (Buka di Tab Baru)</option>
+                <option value="exe">Desktop / Installer (.exe)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Versi / Badge (Opsional)</label>
+              <input type="text" id="fVersion" placeholder="Contoh: v1.0 atau Win64" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Link Tujuan (URL) *</label>
+              <input type="url" id="fUrl" required placeholder="https://..." class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Thumbnail / Gambar Preview (Opsional)</label>
+            <input type="text" id="fThumb" placeholder="Kosongkan untuk Thumbnail Otomatis, atau tempel link gambar..." class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" id="cancelEditBtn" onclick="resetAppForm()" class="hidden px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition">
+              Batal Edit
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white shadow-lg shadow-blue-600/20 transition">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+
+        <div id="adminListSection" class="hidden space-y-5">
+          <div id="adminAppsList" class="space-y-4"></div>
+        </div>
+
+        <div id="adminSettingsSection" class="hidden space-y-6">
+          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+            <h3 class="text-sm font-semibold text-white">Identitas Halaman Portal</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Judul Utama</label>
+                <input type="text" id="sTitle" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Subjudul</label>
+                <input type="text" id="sSubtitle" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white outline-none" />
+              </div>
+            </div>
+            <button onclick="savePortalSettings()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg transition">
+              Simpan Judul
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+            <h3 class="text-sm font-semibold text-white">Export apps-config.js untuk GitHub Pages</h3>
+            <p class="text-xs text-slate-400">Setelah menambah/mengedit daftar di browser ini, unduh file <code class="text-blue-400">apps-config.js</code> lalu timpa file lama di repositori GitHub Anda agar semua perangkat otomatis ter-update.</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportConfigFile()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white rounded-lg transition">
+                Download apps-config.js
+              </button>
+              <button onclick="resetLocalDraft()" class="px-4 py-2 bg-slate-800 hover:bg-red-600 text-xs font-semibold text-slate-300 hover:text-white rounded-lg transition">
+                Sinkron Ulang dari File GitHub
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-xl"></div>
+
+  <!-- Memuat Konfigurasi dari Repositori GitHub -->
+  <script src="./apps-config.js"></script>
+
+  <script>
+    const LOCAL_DRAFT_KEY = 'APP_HUB_GITHUB_DRAFT_V1';
+    let portalData = { portalTitle: "My App Hub", portalSubtitle: "Pusat Akses Web App & Desktop Tools", groups: [] };
+    let activeGroup = 'ALL';
+    let activeType = 'all';
+    let searchQuery = '';
+    let thumbCache = {};
+    let appRegistry = {};
+    let groupRegistry = {};
+    let toastTimer = null;
+    let deferredInstallPrompt = null;
+
+    // Registrasi Service Worker PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.warn('SW registration failed:', err);
+        });
+      });
+    }
+
+    // Tangkap event Install PWA (Android Chrome & Windows Chrome/Edge)
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btnMobile = document.getElementById('installPwaBtnMobile');
+      const btnDesktop = document.getElementById('installPwaBtnDesktop');
+      if (btnMobile) btnMobile.classList.remove('hidden');
+      if (btnDesktop) {
+        btnDesktop.classList.remove('hidden');
+        btnDesktop.classList.add('lg:inline-flex');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btnMobile = document.getElementById('installPwaBtnMobile');
+      const btnDesktop = document.getElementById('installPwaBtnDesktop');
+      if (btnMobile) btnMobile.classList.add('hidden');
+      if (btnDesktop) btnDesktop.classList.add('hidden');
+      showToast('App Hub berhasil terpasang di perangkat!');
+    });
+
+    function triggerInstallPwa() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(() => {
+        deferredInstallPrompt = null;
+      });
+    }
+
+    function initPortalData() {
+      const savedDraft = localStorage.getItem(LOCAL_DRAFT_KEY);
+      if (savedDraft) {
+        try {
+          portalData = JSON.parse(savedDraft);
+          return;
+        } catch (e) {}
+      }
+      if (typeof PORTAL_CONFIG !== 'undefined' && PORTAL_CONFIG) {
+        portalData = JSON.parse(JSON.stringify(PORTAL_CONFIG));
+      }
+    }
+
+    function saveDataAndRefresh(callback) {
+      localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(portalData));
+      updateHeaderInfo();
+      renderGroupTabs();
+      renderPortal();
+      renderAdminList();
+      if (callback) callback();
+    }
+
+    function resetLocalDraft() {
+      if (!confirm('Reset perubahan lokal di browser ini dan muat ulang sesuai isi file apps-config.js di GitHub?')) return;
+      localStorage.removeItem(LOCAL_DRAFT_KEY);
+      location.reload();
+    }
+
+    function showToast(msg, isError) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = 'fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl border text-xs font-medium shadow-xl transition ' +
+        (isError ? 'bg-red-950 border-red-700 text-red-200' : 'bg-slate-800 border-slate-700 text-white');
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function copyAppUrl(url, title) {
+      if (!url) return;
+      const label = title ? `URL "${title}" disalin!` : 'URL berhasil disalin!';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast(label))
+          .catch(() => fallbackCopyText(url, label));
+      } else {
+        fallbackCopyText(url, label);
+      }
+    }
+
+    function fallbackCopyText(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('Gagal menyalin URL', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderScanMatrixToCanvas(canvas, text) {
+      const ctx = canvas.getContext('2d');
+      const size = 21;
+      const padding = 16;
+      const cell = Math.floor((canvas.width - padding * 2) / size);
+      const offset = Math.floor((canvas.width - cell * size) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function drawFinder(topR, leftC) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const rr = topR + dr;
+            const cc = leftC + dc;
+            if (rr >= 0 && rr < size && cc >= 0 && cc < size) {
+              reserved[rr][cc] = true;
+              const isOuter = (dr === 0 || dr === 6 || dc === 0 || dc === 6) && dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const isInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              matrix[rr][cc] = isOuter || isInner;
+            }
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        reserved[6][i] = true;
+        reserved[i][6] = true;
+        matrix[6][i] = (i % 2 === 0);
+        matrix[i][6] = (i % 2 === 0);
+      }
+
+      let seed = 2166136261;
+      for (let k = 0; k < text.length; k++) {
+        seed ^= text.charCodeAt(k);
+        seed = Math.imul(seed, 16777619);
+      }
+
+      let bitIndex = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!reserved[r][c]) {
+            seed ^= (r * 131 + c * 97 + bitIndex * 31);
+            seed = Math.imul(seed, 16777619);
+            matrix[r][c] = ((seed >>> (bitIndex % 24)) & 1) === 1;
+            bitIndex++;
+          }
+        }
+      }
+
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    function openScanModalByKey(key) {
+      const item = appRegistry[key];
+      if (!item || !item.url) return;
+      const canvas = document.getElementById('scanCanvas');
+      document.getElementById('scanModalTitle').textContent = item.title || 'QR Code Aplikasi';
+      document.getElementById('scanModalUrl').textContent = item.url;
+      renderScanMatrixToCanvas(canvas, item.url);
+
+      document.getElementById('scanCopyBtn').onclick = () => copyAppUrl(item.url, item.title);
+      document.getElementById('scanDownloadBtn').onclick = () => {
+        const slug = (item.title || 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const link = document.createElement('a');
+        link.download = `qr-${slug}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      document.getElementById('scanModal').classList.remove('hidden');
+    }
+
+    function closeScanModal() {
+      document.getElementById('scanModal').classList.add('hidden');
+    }
+
+    function updateHeaderInfo() {
+      document.getElementById('headerTitle').textContent = portalData.portalTitle || 'My App Hub';
+      document.title = portalData.portalTitle || 'My App Hub';
+      document.getElementById('headerSubtitle').textContent = portalData.portalSubtitle || '';
+    }
+
+    function getInitials(title) {
+      const words = (title || 'APP').trim().split(/\s+/);
+      if (words.length === 1) return words[0].substring(0, 2).toUpperCase();
+      return (words[0][0] + (words[1] ? words[1][0] : '')).toUpperCase();
+    }
+
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      const trimmed = url.trim();
+      const match = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return 'https://lh3.googleusercontent.com/d/' + match[1];
+      }
+      return trimmed;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function generateAutoThumbnail(app, groupName, accentColor) {
+      const accent = accentColor || '#3b82f6';
+      const cacheKey = `${app.title}__${groupName}__${accent}__${app.type}`;
+      if (thumbCache[cacheKey]) return thumbCache[cacheKey];
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 640, 360);
+      bgGrad.addColorStop(0, '#0f172a');
+      bgGrad.addColorStop(0.65, '#131c31');
+      bgGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 640, 360);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= 640; x += 32) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 360); ctx.stroke();
+      }
+      for (let y = 0; y <= 360; y += 32) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(640, y); ctx.stroke();
+      }
+
+      const glow = ctx.createRadialGradient(540, 70, 10, 540, 70, 220);
+      glow.addColorStop(0, accent + '66');
+      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 640, 360);
+
+      drawRoundRect(ctx, 36, 34, 568, 292, 14);
+      ctx.fillStyle = 'rgba(9, 13, 22, 0.65)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      [
+        { x: 62, color: 'rgba(239, 68, 68, 0.8)' },
+        { x: 80, color: 'rgba(245, 158, 11, 0.8)' },
+        { x: 98, color: 'rgba(16, 185, 129, 0.8)' }
+      ].forEach(d => {
+        ctx.beginPath(); ctx.arc(d.x, 58, 5, 0, Math.PI * 2); ctx.fillStyle = d.color; ctx.fill();
+      });
+
+      const isExe = app.type === 'exe';
+      drawRoundRect(ctx, 415, 46, 168, 24, 6);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)'; ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(isExe ? 'DESKTOP INSTALLER' : 'WEB APPLICATION', 499, 62);
+
+      drawRoundRect(ctx, 64, 108, 84, 84, 18);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(getInitials(app.title), 106, 162);
+
+      ctx.textAlign = 'left'; ctx.fillStyle = accent; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText((groupName || '').toUpperCase(), 172, 136);
+
+      const safeTitle = app.title.length > 26 ? app.title.substring(0, 25) + '...' : app.title;
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 25px sans-serif';
+      ctx.fillText(safeTitle, 172, 172);
+
+      drawRoundRect(ctx, 64, 226, 220, 8, 4); ctx.fillStyle = 'rgba(255, 255, 255, 0.12)'; ctx.fill();
+      drawRoundRect(ctx, 64, 246, 380, 8, 4); ctx.fillStyle = 'rgba(255, 255, 255, 0.07)'; ctx.fill();
+
+      drawRoundRect(ctx, 64, 276, 124, 24, 6); ctx.fillStyle = accent; ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isExe ? 'DOWNLOAD .EXE' : 'LAUNCH APP', 126, 292);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      thumbCache[cacheKey] = dataUrl;
+      return dataUrl;
+    }
+
+    function renderGroupTabs() {
+      const tabsContainer = document.getElementById('groupTabs');
+      const groups = portalData.groups || [];
+      groupRegistry = {};
+
+      let html = `<button onclick="setGroupFilter('ALL')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition border ${
+        activeGroup === 'ALL'
+          ? 'bg-blue-600 text-white border-blue-500 shadow-sm shadow-blue-500/25'
+          : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+      }">Semua Grup</button>`;
+
+      groups.forEach((g, i) => {
+        const gKey = `grp_${i}`;
+        groupRegistry[gKey] = g.group;
+        const isActive = activeGroup === g.group;
+        html += `<button onclick="setGroupFilterByKey('${gKey}')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition border flex items-center gap-2 ${
+          isActive
+            ? 'bg-slate-800 text-white border-slate-600 shadow-sm'
+            : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+        }"><span class="w-2 h-2 rounded-full" style="background-color: ${g.accentColor || '#3b82f6'}"></span>${g.group}</button>`;
+      });
+
+      tabsContainer.innerHTML = html;
+    }
+
+    function setGroupFilterByKey(gKey) {
+      if (groupRegistry[gKey]) setGroupFilter(groupRegistry[gKey]);
+    }
+
+    function renderPortal() {
+      const container = document.getElementById('appContainer');
+      const emptyState = document.getElementById('emptyState');
+      const groups = portalData.groups || [];
+      appRegistry = {};
+
+      let totalVisibleApps = 0;
+      let totalAllApps = 0;
+      let html = '';
+
+      groups.forEach((groupObj, gi) => {
+        const apps = groupObj.apps || [];
+        totalAllApps += apps.length;
+
+        if (activeGroup !== 'ALL' && activeGroup !== groupObj.group) return;
+
+        const filteredApps = apps.filter(app => {
+          const matchType = activeType === 'all' || app.type === activeType;
+          const q = searchQuery.toLowerCase();
+          const matchQuery = !q ||
+            (app.title && app.title.toLowerCase().includes(q)) ||
+            (app.desc && app.desc.toLowerCase().includes(q)) ||
+            (groupObj.group && groupObj.group.toLowerCase().includes(q));
+          return matchType && matchQuery;
+        });
+
+        if (filteredApps.length === 0) return;
+        totalVisibleApps += filteredApps.length;
+
+        const accent = groupObj.accentColor || '#3b82f6';
+        let cardsHtml = '';
+
+        filteredApps.forEach((app, ai) => {
+          const regKey = `app_${gi}_${ai}_${app.id || ''}`;
+          appRegistry[regKey] = {
+            id: app.id,
+            group: groupObj.group,
+            title: app.title,
+            url: app.url
+          };
+
+          const isExe = app.type === 'exe';
+          const autoThumbUrl = generateAutoThumbnail(app, groupObj.group, accent);
+          const customThumbUrl = normalizeImageUrl(app.thumb);
+          const initialImgSrc = customThumbUrl ? customThumbUrl : autoThumbUrl;
+
+          const badgeVersion = app.version
+            ? `<span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono-code font-semibold rounded bg-slate-950/85 text-slate-300 border border-slate-700/80">${app.version}</span>`
+            : '';
+
+          const badgeTypeClass = isExe ? 'bg-amber-500 text-slate-950' : 'bg-blue-600 text-white';
+          const badgeTypeTextMobile = isExe ? 'EXE' : 'WEB';
+          const badgeTypeTextDesktop = isExe ? 'EXE / DRIVE' : 'WEB APP';
+
+          const actionBtnClass = isExe
+            ? 'bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 border border-slate-700 hover:border-amber-400'
+            : 'bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white border border-slate-700 hover:border-blue-500';
+
+          const actionLabelHtml = isExe
+            ? `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg><span class="sm:hidden">Unduh .EXE</span><span class="hidden sm:inline">Download Installer</span>`
+            : `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg><span class="sm:hidden">Buka App</span><span class="hidden sm:inline">Buka Web App</span>`;
+
+          cardsHtml += `
+            <article class="card-hover group bg-slate-900/75 border border-slate-800/90 hover:border-slate-700 rounded-xl overflow-hidden flex flex-col">
+              <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="relative aspect-video w-full bg-slate-950 overflow-hidden block border-b border-slate-800/80">
+                <img src="${initialImgSrc}" alt="${app.title}" loading="lazy" data-fallback="${autoThumbUrl}" onerror="this.onerror=null;this.src=this.getAttribute('data-fallback');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 flex items-center gap-1 sm:gap-1.5">
+                  ${badgeVersion}
+                  <span class="px-1.5 py-0.5 sm:px-2 text-[9px] sm:text-[10px] font-mono-code font-bold rounded uppercase tracking-wider ${badgeTypeClass}">
+                    <span class="sm:hidden">${badgeTypeTextMobile}</span>
+                    <span class="hidden sm:inline">${badgeTypeTextDesktop}</span>
+                  </span>
+                </div>
+              </a>
+              <div class="p-2.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
+                <div>
+                  <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="block">
+                    <h3 class="text-xs sm:text-base font-semibold text-slate-100 group-hover:text-blue-400 transition-colors line-clamp-2 sm:line-clamp-1 leading-snug">${app.title}</h3>
+                  </a>
+                  <p class="hidden sm:block text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${app.desc || 'Tidak ada deskripsi tambahan.'}</p>
+                </div>
+                <div class="pt-0.5 sm:pt-1 space-y-1.5 sm:space-y-2">
+                  <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-xs font-semibold transition ${actionBtnClass}">${actionLabelHtml}</a>
+                  <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                    <button type="button" data-reg="${regKey}" onclick="copyFromRegistry(this.getAttribute('data-reg'))" class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-800 text-[10px] sm:text-[11px] font-medium text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 transition">
+                      <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                      <span class="sm:hidden">Copy</span><span class="hidden sm:inline">Copy URL</span>
+                    </button>
+                    <button type="button" data-reg="${regKey}" onclick="openScanModalByKey(this.getAttribute('data-reg'))" class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-800 text-[10px] sm:text-[11px] font-medium text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 transition">
+                      <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /></svg>
+                      <span class="sm:hidden">QR</span><span class="hidden sm:inline">QR Code</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        });
+
+        html += `
+          <section class="space-y-3 sm:space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-2 sm:pb-2.5">
+              <div class="flex items-center gap-2 sm:gap-2.5">
+                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-sm" style="background-color: ${accent}"></span>
+                <h2 class="text-base sm:text-lg font-bold text-slate-100 tracking-tight">${groupObj.group}</h2>
+                <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-800">${filteredApps.length}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">${cardsHtml}</div>
+          </section>`;
+      });
+
+      container.innerHTML = html;
+      emptyState.classList.toggle('hidden', totalVisibleApps !== 0);
+      document.getElementById('footerStats').textContent =
+        `Menampilkan ${totalVisibleApps} dari ${totalAllApps} aplikasi • ${groups.length} Grup`;
+    }
+
+    function copyFromRegistry(regKey) {
+      const item = appRegistry[regKey];
+      if (item) copyAppUrl(item.url, item.title);
+    }
+
+    // ==================== ADMIN LOGIC ====================
+    function openAdminPanel() {
+      populateGroupDatalist();
+      renderAdminList();
+      document.getElementById('sTitle').value = portalData.portalTitle || '';
+      document.getElementById('sSubtitle').value = portalData.portalSubtitle || '';
+      document.getElementById('adminModal').classList.remove('hidden');
+      switchAdminTab('form');
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminModal').classList.add('hidden');
+      resetAppForm();
+    }
+
+    function switchAdminTab(tabName) {
+      ['form', 'list', 'settings'].forEach(t => {
+        const btn = document.getElementById(`adminTab-${t}`);
+        btn.classList.remove('border-blue-500', 'text-blue-400');
+        btn.classList.add('border-transparent', 'text-slate-400');
+      });
+      const activeBtn = document.getElementById(`adminTab-${tabName}`);
+      activeBtn.classList.add('border-blue-500', 'text-blue-400');
+      activeBtn.classList.remove('border-transparent', 'text-slate-400');
+
+      document.getElementById('appForm').classList.toggle('hidden', tabName !== 'form');
+      document.getElementById('adminListSection').classList.toggle('hidden', tabName !== 'list');
+      document.getElementById('adminSettingsSection').classList.toggle('hidden', tabName !== 'settings');
+    }
+
+    function populateGroupDatalist() {
+      const dl = document.getElementById('existingGroupsList');
+      dl.innerHTML = (portalData.groups || []).map(g => `<option value="${g.group}">`).join('');
+    }
+
+    function updateUrlPlaceholder() {
+      const type = document.getElementById('fType').value;
+      document.getElementById('fUrl').placeholder = type === 'exe'
+        ? 'https://drive.google.com/file/d/ID_FILE/view?usp=sharing'
+        : 'https://link-webapp-anda.com';
+    }
+
+    function normalizeDownloadUrl(url, type) {
+      const trimmed = url.trim();
+      if (type === 'exe') {
+        const match = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (match && match[1]) {
+          return 'https://drive.google.com/uc?export=download&id=' + match[1];
+        }
+      }
+      return trimmed;
+    }
+
+    function handleSaveApp(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editAppId').value;
+      const oldGroup = document.getElementById('editOldGroup').value;
+      const groupName = document.getElementById('fGroup').value.trim();
+      const accentColor = document.getElementById('fColor').value;
+      const type = document.getElementById('fType').value;
+      const rawUrl = document.getElementById('fUrl').value;
+
+      const appObj = {
+        id: editId || ('app_' + Date.now()),
+        title: document.getElementById('fTitle').value.trim(),
+        desc: document.getElementById('fDesc').value.trim(),
+        type: type,
+        version: document.getElementById('fVersion').value.trim(),
+        url: normalizeDownloadUrl(rawUrl, type),
+        thumb: document.getElementById('fThumb').value.trim()
+      };
+
+      if (editId && oldGroup && oldGroup !== groupName) {
+        const prevGrp = portalData.groups.find(g => g.group === oldGroup);
+        if (prevGrp) prevGrp.apps = prevGrp.apps.filter(a => a.id !== editId);
+      }
+
+      let targetGroup = portalData.groups.find(g => g.group.toLowerCase() === groupName.toLowerCase());
+      if (!targetGroup) {
+        targetGroup = { group: groupName, accentColor: accentColor, apps: [] };
+        portalData.groups.push(targetGroup);
+      } else {
+        targetGroup.accentColor = accentColor;
+      }
+
+      const existingIdx = targetGroup.apps.findIndex(a => a.id === appObj.id);
+      if (existingIdx >= 0) targetGroup.apps[existingIdx] = appObj;
+      else targetGroup.apps.push(appObj);
+
+      portalData.groups = portalData.groups.filter(g => g.apps.length > 0);
+
+      saveDataAndRefresh(() => {
+        resetAppForm();
+        populateGroupDatalist();
+        showToast('Disimpan! Jangan lupa Download apps-config.js untuk update di GitHub.');
+      });
+    }
+
+    function editAppByKey(regKey) {
+      const item = appRegistry[regKey];
+      if (!item) return;
+      const grp = portalData.groups.find(g => g.group === item.group);
+      const app = grp ? grp.apps.find(a => a.id === item.id) : null;
+      if (!app) return;
+
+      document.getElementById('editAppId').value = app.id;
+      document.getElementById('editOldGroup').value = grp.group;
+      document.getElementById('fTitle').value = app.title;
+      document.getElementById('fGroup').value = grp.group;
+      document.getElementById('fColor').value = grp.accentColor || '#3b82f6';
+      document.getElementById('fDesc').value = app.desc || '';
+      document.getElementById('fType').value = app.type || 'web';
+      document.getElementById('fVersion').value = app.version || '';
+      document.getElementById('fUrl').value = app.url || '';
+      document.getElementById('fThumb').value = app.thumb || '';
+
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      switchAdminTab('form');
+    }
+
+    function deleteAppByKey(regKey) {
+      const item = appRegistry[regKey];
+      if (!item || !confirm('Hapus aplikasi ini dari daftar?')) return;
+      const grp = portalData.groups.find(g => g.group === item.group);
+      if (grp) grp.apps = grp.apps.filter(a => a.id !== item.id);
+      portalData.groups = portalData.groups.filter(g => g.apps.length > 0);
+
+      saveDataAndRefresh(() => {
+        populateGroupDatalist();
+        showToast('Aplikasi dihapus. Download apps-config.js untuk update GitHub.');
+      });
+    }
+
+    function resetAppForm() {
+      document.getElementById('appForm').reset();
+      document.getElementById('editAppId').value = '';
+      document.getElementById('editOldGroup').value = '';
+      document.getElementById('fColor').value = '#3b82f6';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function renderAdminList() {
+      const listContainer = document.getElementById('adminAppsList');
+      const groups = portalData.groups || [];
+      if (groups.length === 0) {
+        listContainer.innerHTML = '<p class="text-xs text-slate-500 text-center py-8">Belum ada aplikasi tersimpan.</p>';
+        return;
+      }
+
+      listContainer.innerHTML = groups.map((grp, i) => {
+        const rows = grp.apps.map((app, j) => {
+          const regKey = `adm_${i}_${j}_${app.id}`;
+          appRegistry[regKey] = { id: app.id, group: grp.group, title: app.title, url: app.url };
+          const badgeCls = app.type === 'exe' ? 'bg-amber-500/20 text-amber-300' : 'bg-blue-500/20 text-blue-300';
+          return `<div class="px-4 py-3 flex items-center justify-between gap-3 hover:bg-slate-900/40">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-medium text-slate-200 truncate">${app.title}</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono-code rounded ${badgeCls}">${app.type.toUpperCase()}</span>
+              </div>
+              <p class="text-xs text-slate-500 truncate mt-0.5">${app.url}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-reg="${regKey}" onclick="editAppByKey(this.getAttribute('data-reg'))" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs text-slate-200 hover:text-white transition">Edit</button>
+              <button data-reg="${regKey}" onclick="deleteAppByKey(this.getAttribute('data-reg'))" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-600 text-xs text-red-400 hover:text-white transition">Hapus</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        return `<div class="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/60">
+          <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${grp.accentColor || '#3b82f6'}"></span>
+            <span class="text-xs font-bold text-white">${grp.group}</span>
+            <span class="text-[11px] text-slate-400">(${grp.apps.length} app)</span>
+          </div>
+          <div class="divide-y divide-slate-800/70">${rows}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function savePortalSettings() {
+      portalData.portalTitle = document.getElementById('sTitle').value.trim() || 'My App Hub';
+      portalData.portalSubtitle = document.getElementById('sSubtitle').value.trim();
+      saveDataAndRefresh(() => showToast('Judul portal disimpan!'));
+    }
+
+    function exportConfigFile() {
+      const content = `const PORTAL_CONFIG = ${JSON.stringify(portalData, null, 2)};\n`;
+      const blob = new Blob([content], { type: 'application/javascript' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'apps-config.js';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ==================== FILTER & SEARCH ====================
+    function setGroupFilter(groupName) {
+      activeGroup = groupName;
+      renderGroupTabs();
+      renderPortal();
+    }
+
+    function setTypeFilter(type) {
+      activeType = type;
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-800', 'text-white');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById(`type-${type}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-slate-800', 'text-white');
+        activeBtn.classList.remove('text-slate-400');
+      }
+      renderPortal();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderPortal();
+    }
+
+    function resetAllFilters() {
+      activeGroup = 'ALL';
+      setTypeFilter('all');
+      clearSearch();
+      renderGroupTabs();
+      renderPortal();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initPortalData();
+      updateHeaderInfo();
+      renderGroupTabs();
+      renderPortal();
+
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderPortal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeScanModal();
+        if (e.key === '/' && document.activeElement !== searchInput && document.getElementById('adminModal').classList.contains('hidden')) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
