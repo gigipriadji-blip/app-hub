@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
     
@@ -172,8 +173,11 @@
         </button>
       </div>
 
-      <div class="bg-white p-4 rounded-xl inline-flex items-center justify-center mx-auto shadow-inner">
-        <canvas id="scanCanvas" width="220" height="220" class="w-48 h-48 sm:w-52 sm:h-52 block"></canvas>
+      <div class="bg-white p-3.5 rounded-xl inline-flex flex-col items-center justify-center mx-auto shadow-inner min-w-[228px] min-h-[228px]">
+        <canvas id="scanCanvas" width="240" height="240" class="w-52 h-52 sm:w-56 sm:h-56 block"></canvas>
+        <p id="scanFallbackMsg" class="hidden max-w-[200px] text-[11px] font-medium text-red-600 text-center py-6 leading-snug">
+          Generator QR memerlukan koneksi internet saat pertama kali memuat library. Gunakan tombol Copy URL di bawah.
+        </p>
       </div>
 
       <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-left">
@@ -322,6 +326,12 @@
 
   <script>
     const LOCAL_DRAFT_KEY = 'APP_HUB_GITHUB_DRAFT_V1';
+    const QR_CDN_SOURCES = [
+      'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js',
+      'https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js'
+    ];
+
     let portalData = { portalTitle: "My App Hub", portalSubtitle: "Pusat Akses Web App & Desktop Tools", groups: [] };
     let activeGroup = 'ALL';
     let activeType = 'all';
@@ -331,6 +341,40 @@
     let groupRegistry = {};
     let toastTimer = null;
     let deferredInstallPrompt = null;
+    let qrLibraryPromise = null;
+
+    function isQrReady() {
+      return typeof QRCode !== 'undefined' && typeof QRCode.toCanvas === 'function';
+    }
+
+    function loadScriptFromUrl(src) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.onload = () => (isQrReady() ? resolve() : reject(new Error('QRCode not ready')));
+        script.onerror = () => reject(new Error('Failed loading ' + src));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function ensureQrLibraryLoaded() {
+      if (isQrReady()) return true;
+      if (!qrLibraryPromise) {
+        qrLibraryPromise = (async () => {
+          for (const url of QR_CDN_SOURCES) {
+            try {
+              await loadScriptFromUrl(url);
+              if (isQrReady()) return true;
+            } catch (e) {}
+          }
+          return isQrReady();
+        })().finally(() => {
+          if (!isQrReady()) qrLibraryPromise = null;
+        });
+      }
+      return qrLibraryPromise;
+    }
 
     // Registrasi Service Worker PWA
     if ('serviceWorker' in navigator) {
@@ -437,91 +481,93 @@
       document.body.removeChild(ta);
     }
 
-    function renderScanMatrixToCanvas(canvas, text) {
-      const ctx = canvas.getContext('2d');
-      const size = 21;
-      const padding = 16;
-      const cell = Math.floor((canvas.width - padding * 2) / size);
-      const offset = Math.floor((canvas.width - cell * size) / 2);
+    function setDownloadEnabled(downloadBtn, enabled) {
+      downloadBtn.disabled = !enabled;
+      downloadBtn.classList.toggle('opacity-50', !enabled);
+      downloadBtn.classList.toggle('cursor-not-allowed', !enabled);
+    }
 
+    async function renderQrToCanvas(canvas, fallbackEl, text, downloadBtn) {
+      const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
-      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+      canvas.classList.add('hidden');
+      if (fallbackEl) {
+        fallbackEl.textContent = 'Memuat generator QR...';
+        fallbackEl.classList.remove('hidden');
+        fallbackEl.classList.remove('text-red-600');
+        fallbackEl.classList.add('text-slate-600');
+      }
+      setDownloadEnabled(downloadBtn, false);
 
-      function drawFinder(topR, leftC) {
-        for (let dr = -1; dr <= 7; dr++) {
-          for (let dc = -1; dc <= 7; dc++) {
-            const rr = topR + dr;
-            const cc = leftC + dc;
-            if (rr >= 0 && rr < size && cc >= 0 && cc < size) {
-              reserved[rr][cc] = true;
-              const isOuter = (dr === 0 || dr === 6 || dc === 0 || dc === 6) && dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-              const isInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-              matrix[rr][cc] = isOuter || isInner;
+      const ready = await ensureQrLibraryLoaded();
+      if (!ready) {
+        canvas.classList.add('hidden');
+        if (fallbackEl) {
+          fallbackEl.textContent = 'Generator QR terblokir atau memerlukan koneksi internet. Gunakan tombol Copy URL di bawah.';
+          fallbackEl.classList.remove('text-slate-600');
+          fallbackEl.classList.add('text-red-600');
+          fallbackEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      canvas.classList.remove('hidden');
+      if (fallbackEl) fallbackEl.classList.add('hidden');
+
+      QRCode.toCanvas(
+        canvas,
+        text,
+        {
+          width: 240,
+          margin: 3,
+          errorCorrectionLevel: 'M',
+          color: {
+            dark: '#0f172a',
+            light: '#ffffff'
+          }
+        },
+        function (err) {
+          if (err) {
+            console.error('QR generation error:', err);
+            canvas.classList.add('hidden');
+            if (fallbackEl) {
+              fallbackEl.textContent = 'URL terlalu panjang untuk dijadikan QR Code. Gunakan tombol Copy URL.';
+              fallbackEl.classList.remove('text-slate-600');
+              fallbackEl.classList.add('text-red-600');
+              fallbackEl.classList.remove('hidden');
             }
+            setDownloadEnabled(downloadBtn, false);
+            return;
           }
+          setDownloadEnabled(downloadBtn, true);
         }
-      }
-
-      drawFinder(0, 0);
-      drawFinder(0, size - 7);
-      drawFinder(size - 7, 0);
-
-      for (let i = 8; i < size - 8; i++) {
-        reserved[6][i] = true;
-        reserved[i][6] = true;
-        matrix[6][i] = (i % 2 === 0);
-        matrix[i][6] = (i % 2 === 0);
-      }
-
-      let seed = 2166136261;
-      for (let k = 0; k < text.length; k++) {
-        seed ^= text.charCodeAt(k);
-        seed = Math.imul(seed, 16777619);
-      }
-
-      let bitIndex = 0;
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (!reserved[r][c]) {
-            seed ^= (r * 131 + c * 97 + bitIndex * 31);
-            seed = Math.imul(seed, 16777619);
-            matrix[r][c] = ((seed >>> (bitIndex % 24)) & 1) === 1;
-            bitIndex++;
-          }
-        }
-      }
-
-      ctx.fillStyle = '#0f172a';
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (matrix[r][c]) {
-            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-          }
-        }
-      }
+      );
     }
 
     function openScanModalByKey(key) {
       const item = appRegistry[key];
       if (!item || !item.url) return;
       const canvas = document.getElementById('scanCanvas');
+      const fallbackEl = document.getElementById('scanFallbackMsg');
+      const downloadBtn = document.getElementById('scanDownloadBtn');
+
       document.getElementById('scanModalTitle').textContent = item.title || 'QR Code Aplikasi';
       document.getElementById('scanModalUrl').textContent = item.url;
-      renderScanMatrixToCanvas(canvas, item.url);
+      document.getElementById('scanModal').classList.remove('hidden');
+
+      renderQrToCanvas(canvas, fallbackEl, item.url, downloadBtn);
 
       document.getElementById('scanCopyBtn').onclick = () => copyAppUrl(item.url, item.title);
-      document.getElementById('scanDownloadBtn').onclick = () => {
+      downloadBtn.onclick = () => {
+        if (downloadBtn.disabled) return;
         const slug = (item.title || 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-');
         const link = document.createElement('a');
         link.download = `qr-${slug}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       };
-
-      document.getElementById('scanModal').classList.remove('hidden');
     }
 
     function closeScanModal() {
@@ -1030,6 +1076,7 @@
       updateHeaderInfo();
       renderGroupTabs();
       renderPortal();
+      ensureQrLibraryLoaded();
 
       const searchInput = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
