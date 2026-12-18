@@ -5,13 +5,13 @@ const PORTAL_CONFIG = {
       "accentColor": "#3b82f6",
       "apps": [
         {
-          "thumb": "",
           "id": "app_1796130141691",
-          "type": "web",
           "title": "Alur Scrms",
+          "desc": "Sistem Outbond, GIgi (Priadji375)",
+          "type": "web",
           "version": "-",
           "url": "https://studio--sistem-outbound.us-central1.hosted.app/",
-          "desc": "Sistem Outbond"
+          "thumb": ""
         },
         {
           "thumb": "",
@@ -66,30 +66,39 @@ const PORTAL_CONFIG = {
           "version": "",
           "url": "https://studio--studio-6312874697-79007.us-central1.hosted.app/login",
           "desc": "Catatan Lembur"
+        },
+        {
+          "id": "app_1797173026074",
+          "title": "Lapor Pak SCRMS",
+          "desc": "ADM01 25252525",
+          "type": "web",
+          "version": "v.1",
+          "url": "https://gigipriadji-blip.github.io/Lapor-Pak-SCRMS/",
+          "thumb": ""
         }
       ],
       "group": "SCRMS Office"
     },
     {
-      "accentColor": "#3b82f6",
+      "accentColor": "#3ef73b",
       "apps": [
         {
-          "thumb": "",
           "id": "app_1796130457202",
           "title": "Tamoo gsheet",
+          "desc": "Admin55 ( QRCode),  Scan(1234)",
           "type": "web",
           "version": "G Sheet",
           "url": "https://ramatloka.github.io/guestbook/index.html",
-          "desc": ""
+          "thumb": ""
         },
         {
-          "thumb": "",
           "id": "app_1796130487926",
           "title": "Tamoo Supabase",
+          "desc": "Admin55(QRCodes), Panitia (12345)",
           "type": "web",
           "version": "Supabase",
           "url": "https://ramatloka.github.io/tamoo.dev/index.html",
-          "desc": ""
+          "thumb": ""
         },
         {
           "thumb": "",
@@ -101,13 +110,13 @@ const PORTAL_CONFIG = {
           "desc": "Audio Playback Matrix"
         },
         {
-          "thumb": "",
           "id": "app_1796131340871",
-          "title": "Ramatloka Midang",
+          "title": "Ramatloka Midang v.1.3.0",
+          "desc": "VMIX Clone",
           "type": "exe",
           "version": "V.1.3.0",
           "url": "https://drive.google.com/uc?export=download&id=1H8vIwtAhb5BjovikmwJumGhGj22fxvmB",
-          "desc": "VMIX Clone"
+          "thumb": ""
         },
         {
           "thumb": "",
@@ -135,22 +144,55 @@ const PORTAL_CONFIG = {
           "version": "",
           "url": "https://script.google.com/macros/s/AKfycbww_VVjTJaiN6Fgj3blepsPxEPGgdjrZb6kxu7Icwer5OX9BX787bKVrMjR4n9TNRw/exec",
           "desc": "Trello Clone"
+        },
+        {
+          "id": "app_1796537673015",
+          "title": "Ramatloka Midang v.1.5.0",
+          "desc": "Update Ramatloka Midang v1.5.0",
+          "type": "exe",
+          "version": "V.1.5.0",
+          "url": "https://drive.google.com/uc?export=download&id=1D2L8KlGuGvCIdKcfNvcJyjl-4_pTwVII",
+          "thumb": ""
         }
       ],
       "group": "Event"
     },
     {
-      "accentColor": "#3b82f6",
+      "accentColor": "#023b97",
       "group": "Personal App",
       "apps": [
         {
-          "thumb": "",
           "id": "app_1796131035253",
           "title": "XORA V.2",
+          "desc": "Ableton Clone",
           "type": "exe",
           "version": "-",
           "url": "https://drive.google.com/uc?export=download&id=1vLyr-De46ny9l3QnV5JQB5HG1VqoJKAv",
-          "desc": "Ableton Clone"
+          "thumb": ""
+        }
+      ]
+    },
+    {
+      "group": "SMKN 10",
+      "accentColor": "#fedd06",
+      "apps": [
+        {
+          "id": "app_1797336055720",
+          "title": "Sikat - Admin",
+          "desc": "Kehadiran (1234)",
+          "type": "web",
+          "version": "v.4",
+          "url": "https://ramatloka.github.io/SIKAT/admin/admin.html",
+          "thumb": ""
+        },
+        {
+          "id": "app_1797336140263",
+          "title": "Sikat - Form",
+          "desc": "",
+          "type": "web",
+          "version": "v.4",
+          "url": "https://ramatloka.github.io/SIKAT/index.html",
+          "thumb": ""
         }
       ]
     }
