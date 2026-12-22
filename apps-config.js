@@ -80,7 +80,7 @@ const PORTAL_CONFIG = {
       "group": "SCRMS Office"
     },
     {
-      "accentColor": "#3ef73b",
+      "accentColor": "#3b82f6",
       "apps": [
         {
           "id": "app_1796130457202",
@@ -152,6 +152,15 @@ const PORTAL_CONFIG = {
           "type": "exe",
           "version": "V.1.5.0",
           "url": "https://drive.google.com/uc?export=download&id=1D2L8KlGuGvCIdKcfNvcJyjl-4_pTwVII",
+          "thumb": ""
+        },
+        {
+          "id": "app_1797950676494",
+          "title": "Production Kit Film",
+          "desc": "",
+          "type": "web",
+          "version": "",
+          "url": "https://script.google.com/macros/s/AKfycbykivs0xIJYnPE7Bq6dLorwtbisKaWjIzxZTIvnL5alQaxmZZwvVKoS5kuj6GX34bj_tA/exec",
           "thumb": ""
         }
       ],
