@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-hub-pwa-v4';
+const CACHE_NAME = 'app-hub-pwa-v5';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -65,3 +65,14 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+```[cite: 10]
+
+### Kompatibilitas Data (`apps-config.js`)
+Data lama Anda yang hanya punya `url` tetap aman dan otomatis dinormalisasi saat dimuat ke array `endpoints`:
+* `label` (keterangan halaman, mis. `Admin`, `Frontend User`, `TV View`)
+* `url`
+* `username` (opsional)
+* `password` (opsional, tampil *hidden* di Modal Info App)
+* `shortcut` (`true` untuk URL yang tampil di tombol depan kartu)[cite: 8]
+
+Balas **"lanjut index"** kalau sudah siap untuk *full code* `index.html`.
