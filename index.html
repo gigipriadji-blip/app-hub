@@ -142,7 +142,7 @@
         </svg>
       </div>
       <h3 class="text-base font-semibold text-slate-300">Belum ada aplikasi yang tampil</h3>
-      <p class="text-sm text-slate-500 mt-1">Klik tombol "Kelola App (Admin)" untuk menambahkan aplikasi atau pastikan file apps-config.js tersedia.</p>
+      <p class="text-sm text-slate-500 mt-1">Klik tombol "Kelola App (Admin)" untuk menambahkan aplikasi atau Pull dari Google Sheets.</p>
       <div class="mt-4 flex justify-center gap-2">
         <button onclick="resetAllFilters()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white rounded-lg transition">
           Reset Filter
@@ -229,7 +229,7 @@
       <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-white">Panel Admin — Kelola Aplikasi</h2>
-          <p class="text-xs text-slate-400">Kelola multi-URL, kredensial, dan shortcut lalu export <code class="text-blue-400">apps-config.js</code>.</p>
+          <p class="text-xs text-slate-400">Simpan ke <code class="text-emerald-400">localStorage</code> lalu Push/Pull via Google Sheets.</p>
         </div>
         <button onclick="closeAdminPanel()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -239,7 +239,7 @@
       <div class="px-4 sm:px-6 pt-3 border-b border-slate-800 flex gap-4 bg-slate-900/30 text-xs font-semibold overflow-x-auto no-scrollbar">
         <button onclick="switchAdminTab('form')" id="adminTab-form" class="pb-3 border-b-2 border-blue-500 text-blue-400 whitespace-nowrap transition">+ Tambah / Edit App</button>
         <button onclick="switchAdminTab('list')" id="adminTab-list" class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">Daftar App & Grup</button>
-        <button onclick="switchAdminTab('settings')" id="adminTab-settings" class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">Export & Reset</button>
+        <button onclick="switchAdminTab('settings')" id="adminTab-settings" class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition">Sync & Export</button>
       </div>
 
       <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
@@ -289,7 +289,7 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="text-xs font-bold text-white uppercase tracking-wide">Daftar URL & Kredensial</h3>
-                <p class="text-[11px] text-slate-400">Centang <strong>Shortcut</strong> untuk URL yang tampil di tombol depan halaman utama.</p>
+                <p class="text-[11px] text-slate-400">Centang <strong>Shortcut Utama</strong> untuk URL yang tampil di tombol depan halaman utama.</p>
               </div>
               <button type="button" onclick="addEndpointRow()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-semibold text-white border border-slate-700 transition shrink-0">
                 + Tambah URL
@@ -318,6 +318,40 @@
         </div>
 
         <div id="adminSettingsSection" class="hidden space-y-6">
+          <!-- Sinkronisasi Google Sheets (Manual Push / Pull) -->
+          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h3 class="text-sm font-semibold text-white">Sinkronisasi Google Sheets (Code.gs)</h3>
+                <p class="text-xs text-slate-400">Simpan perubahan di perangkat ini lalu klik <strong>Push</strong>. Di perangkat lain klik <strong>Pull</strong>.</p>
+              </div>
+              <span id="sheetSyncStatus" class="text-[11px] font-mono-code text-slate-400">Belum disinkronkan</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-slate-400 mb-1">Web App URL (Apps Script)</label>
+                <input type="url" id="gsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-code text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Key Penyimpanan</label>
+                <input type="text" id="gsKeyInput" placeholder="default" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-code text-white outline-none" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="saveSheetConfig()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 rounded-lg border border-slate-700 transition">
+                Simpan Konfigurasi
+              </button>
+              <button type="button" id="pushSheetsBtn" onclick="pushToGoogleSheets()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white rounded-lg transition">
+                Push ke GSheets
+              </button>
+              <button type="button" id="pullSheetsBtn" onclick="pullFromGoogleSheets()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white rounded-lg transition">
+                Pull dari GSheets
+              </button>
+            </div>
+          </div>
+
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
             <h3 class="text-sm font-semibold text-white">Identitas Halaman Portal</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -330,20 +364,20 @@
                 <input type="text" id="sSubtitle" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white outline-none" />
               </div>
             </div>
-            <button onclick="savePortalSettings()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg transition">
+            <button type="button" onclick="savePortalSettings()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg transition">
               Simpan Judul
             </button>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
-            <h3 class="text-sm font-semibold text-white">Export apps-config.js untuk GitHub Pages</h3>
-            <p class="text-xs text-slate-400">Setelah menambah/mengedit daftar di browser ini, unduh file <code class="text-blue-400">apps-config.js</code> lalu timpa file lama di repositori GitHub Anda agar semua perangkat otomatis ter-update.</p>
+            <h3 class="text-sm font-semibold text-white">Backup / Export apps-config.js</h3>
+            <p class="text-xs text-slate-400">Opsional: unduh <code class="text-blue-400">apps-config.js</code> sebagai cadangan awal di GitHub, atau reset draft lokal ke isi file GitHub.</p>
             <div class="flex flex-wrap gap-2">
-              <button onclick="exportConfigFile()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white rounded-lg transition">
+              <button type="button" onclick="exportConfigFile()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg border border-slate-700 transition">
                 Download apps-config.js
               </button>
-              <button onclick="resetLocalDraft()" class="px-4 py-2 bg-slate-800 hover:bg-red-600 text-xs font-semibold text-slate-300 hover:text-white rounded-lg transition">
-                Sinkron Ulang dari File GitHub
+              <button type="button" onclick="resetLocalDraft()" class="px-4 py-2 bg-slate-800 hover:bg-red-600 text-xs font-semibold text-slate-300 hover:text-white rounded-lg transition">
+                Reset Draft Lokal (Ke GitHub)
               </button>
             </div>
           </div>
@@ -355,11 +389,12 @@
 
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-xl"></div>
 
-  <!-- Memuat Konfigurasi dari Repositori GitHub -->
+  <!-- Memuat Konfigurasi Cadangan dari Repositori GitHub -->
   <script src="./apps-config.js"></script>
 
   <script>
     const LOCAL_DRAFT_KEY = 'APP_HUB_GITHUB_DRAFT_V1';
+    const GS_CONFIG_KEY = 'APP_HUB_GSHEETS_CONFIG_V1';
     const QR_CDN_SOURCES = [
       'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js',
       'https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js',
@@ -367,6 +402,7 @@
     ];
 
     let portalData = { portalTitle: "My App Hub", portalSubtitle: "Pusat Akses Web App & Desktop Tools", groups: [] };
+    let gsConfig = { url: '', key: 'default', lastSyncedAt: '' };
     let activeGroup = 'ALL';
     let activeType = 'all';
     let searchQuery = '';
@@ -387,6 +423,136 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function loadGsConfig() {
+      try {
+        const raw = localStorage.getItem(GS_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          gsConfig = {
+            url: (parsed.url || '').trim(),
+            key: (parsed.key || 'default').trim() || 'default',
+            lastSyncedAt: parsed.lastSyncedAt || ''
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveGsConfigToStorage() {
+      localStorage.setItem(GS_CONFIG_KEY, JSON.stringify(gsConfig));
+      updateSheetSyncStatusLabel();
+    }
+
+    function formatSyncTime(iso) {
+      if (!iso) return 'Belum disinkronkan';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function updateSheetSyncStatusLabel() {
+      const el = document.getElementById('sheetSyncStatus');
+      if (!el) return;
+      if (!gsConfig.url) {
+        el.textContent = 'URL belum diisi';
+        el.className = 'text-[11px] font-mono-code text-amber-400';
+      } else {
+        el.textContent = `Sync: ${formatSyncTime(gsConfig.lastSyncedAt)}`;
+        el.className = 'text-[11px] font-mono-code text-emerald-400';
+      }
+    }
+
+    function saveSheetConfig() {
+      gsConfig.url = document.getElementById('gsUrlInput').value.trim();
+      gsConfig.key = document.getElementById('gsKeyInput').value.trim() || 'default';
+      saveGsConfigToStorage();
+      showToast('Konfigurasi Google Sheets disimpan di perangkat ini.');
+    }
+
+    function setSyncButtonsBusy(busy) {
+      const pushBtn = document.getElementById('pushSheetsBtn');
+      const pullBtn = document.getElementById('pullSheetsBtn');
+      [pushBtn, pullBtn].forEach(btn => {
+        if (!btn) return;
+        btn.disabled = busy;
+        btn.classList.toggle('opacity-50', busy);
+        btn.classList.toggle('cursor-not-allowed', busy);
+      });
+    }
+
+    async function pushToGoogleSheets() {
+      const url = document.getElementById('gsUrlInput').value.trim() || gsConfig.url;
+      const key = (document.getElementById('gsKeyInput').value.trim() || gsConfig.key || 'default');
+      if (!url) {
+        showToast('Isi Web App URL Apps Script terlebih dahulu.', true);
+        return;
+      }
+      gsConfig.url = url;
+      gsConfig.key = key;
+      normalizePortalData();
+
+      setSyncButtonsBusy(true);
+      showToast('Mengirim data ke Google Sheets...');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ key, data: portalData })
+        });
+        const json = await res.json();
+        if (!json || !json.ok) {
+          throw new Error((json && json.error) || 'Gagal menyimpan ke Google Sheets.');
+        }
+        gsConfig.lastSyncedAt = json.updatedAt || new Date().toISOString();
+        saveGsConfigToStorage();
+        showToast('Berhasil Push ke Google Sheets!');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal Push: ' + (err.message || err), true);
+      } finally {
+        setSyncButtonsBusy(false);
+      }
+    }
+
+    async function pullFromGoogleSheets() {
+      const url = document.getElementById('gsUrlInput').value.trim() || gsConfig.url;
+      const key = (document.getElementById('gsKeyInput').value.trim() || gsConfig.key || 'default');
+      if (!url) {
+        showToast('Isi Web App URL Apps Script terlebih dahulu.', true);
+        return;
+      }
+      gsConfig.url = url;
+      gsConfig.key = key;
+
+      setSyncButtonsBusy(true);
+      showToast('Menarik data dari Google Sheets...');
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}key=${encodeURIComponent(key)}&t=${Date.now()}`);
+        const json = await res.json();
+        if (!json || !json.ok) {
+          throw new Error((json && json.error) || 'Gagal mengambil data dari Google Sheets.');
+        }
+        if (!json.found || !json.data) {
+          showToast('Belum ada data di Google Sheets untuk key ini.', true);
+          return;
+        }
+        portalData = JSON.parse(JSON.stringify(json.data));
+        gsConfig.lastSyncedAt = json.updatedAt || new Date().toISOString();
+        saveGsConfigToStorage();
+        saveDataAndRefresh(() => {
+          populateGroupDatalist();
+          document.getElementById('sTitle').value = portalData.portalTitle || '';
+          document.getElementById('sSubtitle').value = portalData.portalSubtitle || '';
+          showToast('Berhasil Pull dari Google Sheets!');
+        });
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal Pull: ' + (err.message || err), true);
+      } finally {
+        setSyncButtonsBusy(false);
+      }
     }
 
     function normalizeEndpoints(app) {
@@ -512,6 +678,7 @@
     }
 
     function initPortalData() {
+      loadGsConfig();
       const savedDraft = localStorage.getItem(LOCAL_DRAFT_KEY);
       if (savedDraft) {
         try {
@@ -537,7 +704,7 @@
     }
 
     function resetLocalDraft() {
-      if (!confirm('Reset perubahan lokal di browser ini dan muat ulang sesuai isi file apps-config.js di GitHub?')) return;
+      if (!confirm('Reset draft lokal di browser ini dan muat ulang sesuai file apps-config.js di GitHub?')) return;
       localStorage.removeItem(LOCAL_DRAFT_KEY);
       location.reload();
     }
@@ -1082,6 +1249,9 @@
       renderAdminList();
       document.getElementById('sTitle').value = portalData.portalTitle || '';
       document.getElementById('sSubtitle').value = portalData.portalSubtitle || '';
+      document.getElementById('gsUrlInput').value = gsConfig.url || '';
+      document.getElementById('gsKeyInput').value = gsConfig.key || 'default';
+      updateSheetSyncStatusLabel();
       document.getElementById('adminModal').classList.remove('hidden');
       switchAdminTab('form');
     }
@@ -1247,7 +1417,7 @@
       saveDataAndRefresh(() => {
         resetAppForm();
         populateGroupDatalist();
-        showToast('Disimpan! Jangan lupa Download apps-config.js untuk update di GitHub.');
+        showToast('Tersimpan lokal. Klik Push ke GSheets di tab Sync & Export.');
       });
     }
 
@@ -1279,7 +1449,7 @@
 
       saveDataAndRefresh(() => {
         populateGroupDatalist();
-        showToast('Aplikasi dihapus. Download apps-config.js untuk update GitHub.');
+        showToast('Dihapus lokal. Klik Push ke GSheets di tab Sync & Export.');
       });
     }
 
@@ -1337,7 +1507,7 @@
     function savePortalSettings() {
       portalData.portalTitle = document.getElementById('sTitle').value.trim() || 'My App Hub';
       portalData.portalSubtitle = document.getElementById('sSubtitle').value.trim();
-      saveDataAndRefresh(() => showToast('Judul portal disimpan!'));
+      saveDataAndRefresh(() => showToast('Judul portal disimpan lokal!'));
     }
 
     function exportConfigFile() {
