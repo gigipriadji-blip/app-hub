@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-hub-pwa-v7';
+const CACHE_NAME = 'app-hub-pwa-v8';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -34,7 +34,16 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Network-First untuk apps-config.js agar update daftar app di GitHub langsung terbaca
+  // Jangan pernah meng-cache endpoint Google Apps Script / GSheets
+  if (
+    url.hostname.endsWith('script.google.com') ||
+    url.hostname.endsWith('script.googleusercontent.com')
+  ) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
+  // Network-First untuk apps-config.js (cadangan awal / fallback)
   if (url.pathname.endsWith('apps-config.js')) {
     event.respondWith(
       fetch(event.request)
@@ -65,14 +74,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-```[cite: 10]
-
-### Kompatibilitas Data (`apps-config.js`)
-Data lama Anda yang hanya punya `url` tetap aman dan otomatis dinormalisasi saat dimuat ke array `endpoints`:
-* `label` (keterangan halaman, mis. `Admin`, `Frontend User`, `TV View`)
-* `url`
-* `username` (opsional)
-* `password` (opsional, tampil *hidden* di Modal Info App)
-* `shortcut` (`true` untuk URL yang tampil di tombol depan kartu)[cite: 8]
-
-Balas **"lanjut index"** kalau sudah siap untuk *full code* `index.html`.
