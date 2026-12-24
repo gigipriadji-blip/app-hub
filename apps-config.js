@@ -11,7 +11,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "-",
           "url": "https://studio--sistem-outbound.us-central1.hosted.app/",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://studio--sistem-outbound.us-central1.hosted.app/",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -20,7 +29,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "",
           "url": "https://studio--studio-2623167989-6ce17.us-central1.hosted.app/tv-view",
-          "desc": "Order Gantungan"
+          "desc": "Order Gantungan",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://studio--studio-2623167989-6ce17.us-central1.hosted.app/tv-view",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -29,7 +47,16 @@ const PORTAL_CONFIG = {
           "title": "Screamous Event POS",
           "version": "",
           "url": "https://gigipriadji-blip.github.io/pos-event/",
-          "desc": "POS"
+          "desc": "POS",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://gigipriadji-blip.github.io/pos-event/",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -38,7 +65,16 @@ const PORTAL_CONFIG = {
           "title": "Screamous Attendant Livestream",
           "version": "",
           "url": "https://studio--studio-9483367132-dcac3.us-central1.hosted.app/kiosk",
-          "desc": "Absensi Livestream"
+          "desc": "Absensi Livestream",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://studio--studio-9483367132-dcac3.us-central1.hosted.app/kiosk",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -47,7 +83,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "",
           "url": "https://gigipriadji-blip.github.io/SCRMS-Stock-Dev/?pass=adminscrms",
-          "desc": "Stock Monitoring"
+          "desc": "Stock Monitoring",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://gigipriadji-blip.github.io/SCRMS-Stock-Dev/?pass=adminscrms",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -56,7 +101,16 @@ const PORTAL_CONFIG = {
           "title": "Screamous Accesories System",
           "version": "-",
           "url": "https://script.google.com/macros/s/AKfycbxb5YPuRpkrcezVIDR2OyLSlFgxWup7ooKvBgTalJiqg7Vyo8uri-wrZE-L3NUtQEDaXQ/exec",
-          "desc": "BOM Apparel System"
+          "desc": "BOM Apparel System",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://script.google.com/macros/s/AKfycbxb5YPuRpkrcezVIDR2OyLSlFgxWup7ooKvBgTalJiqg7Vyo8uri-wrZE-L3NUtQEDaXQ/exec",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -65,7 +119,16 @@ const PORTAL_CONFIG = {
           "title": "SCRMS Lembur",
           "version": "",
           "url": "https://studio--studio-6312874697-79007.us-central1.hosted.app/login",
-          "desc": "Catatan Lembur"
+          "desc": "Catatan Lembur",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://studio--studio-6312874697-79007.us-central1.hosted.app/login",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "id": "app_1797173026074",
@@ -74,7 +137,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "v.1",
           "url": "https://gigipriadji-blip.github.io/Lapor-Pak-SCRMS/",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://gigipriadji-blip.github.io/Lapor-Pak-SCRMS/",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         }
       ],
       "group": "SCRMS Office"
@@ -89,7 +161,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "G Sheet",
           "url": "https://ramatloka.github.io/guestbook/index.html",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://ramatloka.github.io/guestbook/index.html",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "id": "app_1796130487926",
@@ -98,7 +179,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "Supabase",
           "url": "https://ramatloka.github.io/tamoo.dev/index.html",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://ramatloka.github.io/tamoo.dev/index.html",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -107,7 +197,16 @@ const PORTAL_CONFIG = {
           "title": "Ramatloka Sora",
           "version": "Github",
           "url": "https://gigipriadji-blip.github.io/ramatloka-sora/index.html",
-          "desc": "Audio Playback Matrix"
+          "desc": "Audio Playback Matrix",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://gigipriadji-blip.github.io/ramatloka-sora/index.html",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "id": "app_1796131340871",
@@ -116,7 +215,16 @@ const PORTAL_CONFIG = {
           "type": "exe",
           "version": "V.1.3.0",
           "url": "https://drive.google.com/uc?export=download&id=1H8vIwtAhb5BjovikmwJumGhGj22fxvmB",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Installer Utama",
+              "url": "https://drive.google.com/uc?export=download&id=1H8vIwtAhb5BjovikmwJumGhGj22fxvmB",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -125,7 +233,16 @@ const PORTAL_CONFIG = {
           "title": "Production Kit Show",
           "version": "",
           "url": "https://script.google.com/macros/s/AKfycbxJWIP_GhPXQlvvDSzQUALfWlJJpeGXy5-Zpi3qjP1KFWVc1IYSTOlGTxr7lpc1cw2bXg/exec",
-          "desc": "Storyboard kit"
+          "desc": "Storyboard kit",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://script.google.com/macros/s/AKfycbxJWIP_GhPXQlvvDSzQUALfWlJJpeGXy5-Zpi3qjP1KFWVc1IYSTOlGTxr7lpc1cw2bXg/exec",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -134,7 +251,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "",
           "url": "https://script.google.com/macros/s/AKfycbxsJQ7JP7L2qjedVkAyV-ksjd_jb62MZKaw9cyrR8MuEiggHOX7F7lAhc6dknCDDdCNbw/exec",
-          "desc": "Matador"
+          "desc": "Matador",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://script.google.com/macros/s/AKfycbxsJQ7JP7L2qjedVkAyV-ksjd_jb62MZKaw9cyrR8MuEiggHOX7F7lAhc6dknCDDdCNbw/exec",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "thumb": "",
@@ -143,7 +269,16 @@ const PORTAL_CONFIG = {
           "title": "Toogas",
           "version": "",
           "url": "https://script.google.com/macros/s/AKfycbww_VVjTJaiN6Fgj3blepsPxEPGgdjrZb6kxu7Icwer5OX9BX787bKVrMjR4n9TNRw/exec",
-          "desc": "Trello Clone"
+          "desc": "Trello Clone",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://script.google.com/macros/s/AKfycbww_VVjTJaiN6Fgj3blepsPxEPGgdjrZb6kxu7Icwer5OX9BX787bKVrMjR4n9TNRw/exec",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "id": "app_1796537673015",
@@ -152,7 +287,16 @@ const PORTAL_CONFIG = {
           "type": "exe",
           "version": "V.1.5.0",
           "url": "https://drive.google.com/uc?export=download&id=1D2L8KlGuGvCIdKcfNvcJyjl-4_pTwVII",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Installer Utama",
+              "url": "https://drive.google.com/uc?export=download&id=1D2L8KlGuGvCIdKcfNvcJyjl-4_pTwVII",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         },
         {
           "id": "app_1797950676494",
@@ -161,7 +305,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "",
           "url": "https://script.google.com/macros/s/AKfycbykivs0xIJYnPE7Bq6dLorwtbisKaWjIzxZTIvnL5alQaxmZZwvVKoS5kuj6GX34bj_tA/exec",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://script.google.com/macros/s/AKfycbykivs0xIJYnPE7Bq6dLorwtbisKaWjIzxZTIvnL5alQaxmZZwvVKoS5kuj6GX34bj_tA/exec",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         }
       ],
       "group": "Event"
@@ -177,7 +330,16 @@ const PORTAL_CONFIG = {
           "type": "exe",
           "version": "-",
           "url": "https://drive.google.com/uc?export=download&id=1vLyr-De46ny9l3QnV5JQB5HG1VqoJKAv",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Installer Utama",
+              "url": "https://drive.google.com/uc?export=download&id=1vLyr-De46ny9l3QnV5JQB5HG1VqoJKAv",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         }
       ]
     },
@@ -192,6 +354,22 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "v.4",
           "url": "https://ramatloka.github.io/SIKAT/admin/admin.html",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://ramatloka.github.io/SIKAT/admin/admin.html",
+              "username": "",
+              "password": "1234",
+              "shortcut": true
+            },
+            {
+              "label": "Form",
+              "url": "https://ramatloka.github.io/SIKAT/index.html",
+              "username": "",
+              "password": "",
+              "shortcut": false
+            }
+          ],
           "thumb": ""
         },
         {
@@ -201,7 +379,16 @@ const PORTAL_CONFIG = {
           "type": "web",
           "version": "v.4",
           "url": "https://ramatloka.github.io/SIKAT/index.html",
-          "thumb": ""
+          "thumb": "",
+          "endpoints": [
+            {
+              "label": "Utama",
+              "url": "https://ramatloka.github.io/SIKAT/index.html",
+              "username": "",
+              "password": "",
+              "shortcut": true
+            }
+          ]
         }
       ]
     }
