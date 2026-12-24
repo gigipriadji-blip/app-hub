@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-hub-pwa-v6';
+const CACHE_NAME = 'app-hub-pwa-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
