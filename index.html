@@ -372,6 +372,7 @@
     let searchQuery = '';
     let thumbCache = {};
     let appRegistry = {};
+    let endpointRegistry = {};
     let groupRegistry = {};
     let toastTimer = null;
     let deferredInstallPrompt = null;
@@ -579,6 +580,26 @@
       document.body.removeChild(ta);
     }
 
+    function copyEndpointByKey(epKey) {
+      const ep = endpointRegistry[epKey];
+      if (!ep || !ep.url) return;
+      copyAppUrl(ep.url, `${ep.appTitle} - ${ep.label}`);
+    }
+
+    function copyEndpointSecretByKey(epKey, field) {
+      const ep = endpointRegistry[epKey];
+      if (!ep) return;
+      const val = field === 'username' ? ep.username : ep.password;
+      if (!val) return;
+      copyAppUrl(val, field === 'username' ? 'Username' : 'Password / PIN');
+    }
+
+    function openEndpointQrByKey(epKey) {
+      const ep = endpointRegistry[epKey];
+      if (!ep || !ep.url) return;
+      openScanModalWithUrl(ep.appTitle, ep.label, ep.url);
+    }
+
     function setDownloadEnabled(downloadBtn, enabled) {
       downloadBtn.disabled = !enabled;
       downloadBtn.classList.toggle('opacity-50', !enabled);
@@ -604,7 +625,7 @@
         if (fallbackEl) {
           fallbackEl.textContent = 'Generator QR terblokir atau memerlukan koneksi internet. Gunakan tombol Copy URL di bawah.';
           fallbackEl.classList.remove('text-slate-600');
-          fallbackEl.classList.add('text-red-600', 'hidden');
+          fallbackEl.classList.add('text-red-600');
           fallbackEl.classList.remove('hidden');
         }
         return;
@@ -694,6 +715,7 @@
       const accent = (grp && grp.accentColor) || '#3b82f6';
       const isExe = app.type === 'exe';
       const endpoints = normalizeEndpoints(app);
+      endpointRegistry = {};
 
       document.getElementById('infoGroupBadge').innerHTML =
         `<span class="w-2 h-2 rounded-full" style="background-color: ${accent}"></span>${escapeHtml(grp ? grp.group : '')}`;
@@ -716,6 +738,15 @@
 
       const listEl = document.getElementById('infoEndpointsList');
       listEl.innerHTML = endpoints.map((ep, idx) => {
+        const epKey = `ep_${app.id}_${idx}`;
+        endpointRegistry[epKey] = {
+          appTitle: app.title || '',
+          label: ep.label || '',
+          url: ep.url || '',
+          username: ep.username || '',
+          password: ep.password || ''
+        };
+
         const revKey = `${app.id}_${idx}`;
         const isShown = Boolean(revealedPasswords[revKey]);
         const maskedPass = ep.password ? (isShown ? escapeHtml(ep.password) : '••••••••') : '<span class="text-slate-600">-</span>';
@@ -731,10 +762,10 @@
                 <a href="${escapeHtml(ep.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition">
                   Buka
                 </a>
-                <button type="button" onclick="copyAppUrl(${JSON.stringify(ep.url)}, ${JSON.stringify(`${app.title} - ${ep.label}`)})" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
+                <button type="button" data-ep="${epKey}" onclick="copyEndpointByKey(this.getAttribute('data-ep'))" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
                   Copy URL
                 </button>
-                <button type="button" onclick="openScanModalWithUrl(${JSON.stringify(app.title)}, ${JSON.stringify(ep.label)}, ${JSON.stringify(ep.url)})" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-blue-300 border border-slate-700 transition">
+                <button type="button" data-ep="${epKey}" onclick="openEndpointQrByKey(this.getAttribute('data-ep'))" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-blue-300 border border-slate-700 transition">
                   QR Code
                 </button>
               </div>
@@ -749,7 +780,7 @@
                     <span class="block text-[10px] uppercase tracking-wider text-slate-500">Username</span>
                     <span class="font-mono-code text-slate-200 truncate block">${ep.username ? escapeHtml(ep.username) : '-'}</span>
                   </div>
-                  ${ep.username ? `<button type="button" onclick="copyAppUrl(${JSON.stringify(ep.username)}, 'Username')" class="text-[11px] text-emerald-400 hover:text-emerald-300 shrink-0">Copy</button>` : ''}
+                  ${ep.username ? `<button type="button" data-ep="${epKey}" onclick="copyEndpointSecretByKey(this.getAttribute('data-ep'), 'username')" class="text-[11px] text-emerald-400 hover:text-emerald-300 shrink-0">Copy</button>` : ''}
                 </div>
                 <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-800">
                   <div class="min-w-0">
@@ -758,8 +789,8 @@
                   </div>
                   ${ep.password ? `
                     <div class="flex items-center gap-2 shrink-0">
-                      <button type="button" onclick="toggleInfoPassword(${JSON.stringify(revKey)})" class="text-[11px] text-blue-400 hover:text-blue-300">${isShown ? 'Hide' : 'Show'}</button>
-                      <button type="button" onclick="copyAppUrl(${JSON.stringify(ep.password)}, 'Password / PIN')" class="text-[11px] text-emerald-400 hover:text-emerald-300">Copy</button>
+                      <button type="button" data-rev="${escapeHtml(revKey)}" onclick="toggleInfoPassword(this.getAttribute('data-rev'))" class="text-[11px] text-blue-400 hover:text-blue-300">${isShown ? 'Hide' : 'Show'}</button>
+                      <button type="button" data-ep="${epKey}" onclick="copyEndpointSecretByKey(this.getAttribute('data-ep'), 'password')" class="text-[11px] text-emerald-400 hover:text-emerald-300">Copy</button>
                     </div>
                   ` : ''}
                 </div>
